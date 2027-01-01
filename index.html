@@ -345,9 +345,9 @@ dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul 
   .gallery-toolbar { align-items: start; flex-direction: column; }
   .gallery-toolbar .filter-group button { padding-inline: 10px; font-size: .6875rem; }
   .faculty-section .carousel-shell .faculty-credential { min-height: 5.4em; }
-  .cohort-image { aspect-ratio: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
-  .cohort-image img { width: 710px; height: 336px; max-width: none; object-fit: cover; object-position: top; }
-  .swipe-hint { display: block; font-size: .625rem; }
+  .cohort-image { aspect-ratio: auto; overflow: hidden; }
+  .cohort-image img { width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+  .swipe-hint { display: none; }
   .sticky-enrol .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 80px; gap: 12px; }
   .sticky-dot, .sticky-fee, .sticky-label-full { display: none; }
   .sticky-info { max-width: none; display: block; }
@@ -2597,9 +2597,21 @@ dialog .dialog-close:hover,
     border-radius: 0.75rem;
   }
 
+  .cohort-image {
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
   .cohort-image img {
-    width: 560px;
-    height: 265px;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .swipe-hint {
+    display: none;
   }
 
   .cohort-caption {
@@ -2979,7 +2991,7 @@ dialog .dialog-close:hover,
 <div class="faculty-toolbar"><span id="faculty-context">Faculty for Core, Pioneer Hinglish & Pro</span><div class="filter-group" role="group" aria-label="Faculty language"><button class="faculty-filter active" data-medium="hinglish" aria-pressed="true">Hinglish</button><button class="faculty-filter" data-medium="english" aria-pressed="false">English</button></div></div><div class="carousel-shell" data-carousel="teachers" role="region" aria-roledescription="carousel" aria-label="MBA Wallah teachers"><div class="carousel-topline"><span class="carousel-hint">Swipe or use the arrows to explore</span><div class="carousel-controls"><span class="carousel-position" data-carousel-position aria-live="off"></span><button type="button" class="carousel-arrow" data-carousel-prev aria-label="Previous teachers" aria-controls="faculty-grid" disabled>←</button><button type="button" class="carousel-arrow" data-carousel-next aria-label="Next teachers" aria-controls="faculty-grid">→</button></div></div><div id="faculty-grid" class="faculty-grid carousel-track" tabindex="0" aria-label="MBA Wallah teachers slides"></div></div><p class="price-note">Faculty details from the batch briefs. Ask about the current roster and class schedule for your selected batch.</p>
 </div></section>
 <section class="section container achievers-section" id="results"><div class="section-heading"><div><div class="eyebrow">04 / THE MBA WALLAH ACHIEVERS</div><h2>Student results and admissions</h2></div><p>Browse CAT percentiles and college admissions from previous cohorts.</p></div>
-<div class="cohort-feature"><div class="cohort-image" tabindex="0" role="region" aria-label="CAT 2026 topper creative; scroll horizontally on mobile"><img src="assets/results/cat-2026-achievers.png" alt="CAT 2026: Shantanu Sahay 99.82, Krishna Goyal 99.68, Shaurya Kapoor 99.61, Abhashish Tiwari 99.59, Prajwal Jha 99.47 and Nimish Bagga 99.41 percentile" width="1920" height="1080" loading="lazy"></div><div class="cohort-caption"><span>CAT 2026 · 99+ PERCENTILE CLUB<small class="swipe-hint">Swipe the image to see all six achievers →</small></span><p>Shantanu Sahay · Krishna Goyal · Shaurya Kapoor · Abhashish Tiwari · Prajwal Jha · Nimish Bagga</p></div></div>
+<div class="cohort-feature"><div class="cohort-image" role="region" aria-label="CAT 2026 topper creative"><img src="assets/results/cat-2026-achievers.png" alt="CAT 2026: Shantanu Sahay 99.82, Krishna Goyal 99.68, Shaurya Kapoor 99.61, Abhashish Tiwari 99.59, Prajwal Jha 99.47 and Nimish Bagga 99.41 percentile" width="1920" height="1080" loading="lazy"></div><div class="cohort-caption"><span>CAT 2026 · 99+ PERCENTILE CLUB<small class="swipe-hint">Swipe the image to see all six achievers →</small></span><p>Shantanu Sahay · Krishna Goyal · Shaurya Kapoor · Abhashish Tiwari · Prajwal Jha · Nimish Bagga</p></div></div>
 <div class="gallery-heading"><div><h3>Student admissions</h3><p>Search by student or college. Select a profile to view admission details.</p></div><label class="gallery-search"><span class="sr-only">Search achievers by name or college</span><input id="achiever-search" type="search" placeholder="Search name or college…" autocomplete="off"></label></div>
 <div class="gallery-toolbar"><div class="filter-group" role="group" aria-label="Filter student results"><button class="achiever-filter active" data-result-filter="all" aria-pressed="true">All achievers</button><button class="achiever-filter" data-result-filter="iim" aria-pressed="false">IIM converts</button><button class="achiever-filter" data-result-filter="percentile" aria-pressed="false">99+ percentilers</button></div><span id="achiever-count" role="status" aria-live="polite"></span></div><div class="carousel-shell" data-carousel="achievers" role="region" aria-roledescription="carousel" aria-label="MBA Wallah student achievers"><div class="carousel-topline"><span class="carousel-hint">Swipe or use the arrows to explore</span><div class="carousel-controls"><span class="carousel-position" data-carousel-position aria-live="off"></span><button type="button" class="carousel-arrow" data-carousel-prev aria-label="Previous achievers" aria-controls="achiever-grid" disabled>←</button><button type="button" class="carousel-arrow" data-carousel-next aria-label="Next achievers" aria-controls="achiever-grid">→</button></div></div><div id="achiever-grid" class="achiever-grid carousel-track" tabindex="0" aria-label="MBA Wallah student achievers slides"></div></div><p class="price-note">Past cohorts are shown separately from the 2027 batches. A learner may have multiple college conversions. Individual results vary; no score or admission is guaranteed.</p>
 </section>

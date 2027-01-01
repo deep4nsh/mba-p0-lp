@@ -1913,9 +1913,21 @@ dialog .dialog-close:hover,
     border-radius: 0.75rem;
   }
 
+  .cohort-image {
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
   .cohort-image img {
-    width: 560px;
-    height: 265px;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .swipe-hint {
+    display: none;
   }
 
   .cohort-caption {

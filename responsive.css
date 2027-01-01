@@ -288,9 +288,9 @@ dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul 
   .gallery-toolbar { align-items: start; flex-direction: column; }
   .gallery-toolbar .filter-group button { padding-inline: 10px; font-size: .6875rem; }
   .faculty-section .carousel-shell .faculty-credential { min-height: 5.4em; }
-  .cohort-image { aspect-ratio: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
-  .cohort-image img { width: 710px; height: 336px; max-width: none; object-fit: cover; object-position: top; }
-  .swipe-hint { display: block; font-size: .625rem; }
+  .cohort-image { aspect-ratio: auto; overflow: hidden; }
+  .cohort-image img { width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+  .swipe-hint { display: none; }
   .sticky-enrol .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 80px; gap: 12px; }
   .sticky-dot, .sticky-fee, .sticky-label-full { display: none; }
   .sticky-info { max-width: none; display: block; }
