@@ -146,7 +146,7 @@ document.addEventListener('click',e=>{if(!mobileNav.hidden&&!e.target.closest('.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 const wideScreen=matchMedia('(min-width: 1000px)');wideScreen.addEventListener('change',e=>{if(e.matches)closeMenu();});
 const navObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)document.querySelectorAll('.nav-wrap nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));},{rootMargin:'-15% 0px -65% 0px'});
-['batches','experience','faculty','results','faqs'].forEach(id=>navObserver.observe(document.getElementById(id)));
+['batches','comparison','faculty','results','faqs'].forEach(id=>{const el=document.getElementById(id);if(el)navObserver.observe(el);});
 selectCourse(selected);renderFaculty('hinglish');
 
 // Counselling form. Personal details are never put in analytics, URLs or browser storage.
