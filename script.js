@@ -142,6 +142,7 @@ const menuButton=document.querySelector('.menu-button');const mobileNav=document
 function closeMenu(){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');mobileNav.hidden=true;}
 menuButton.addEventListener('click',()=>{const isOpen=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!isOpen));menuButton.setAttribute('aria-label',isOpen?'Open navigation':'Close navigation');mobileNav.hidden=isOpen;});
 mobileNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+document.addEventListener('click',e=>{if(!mobileNav.hidden&&!e.target.closest('.header'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 const wideScreen=matchMedia('(min-width: 1000px)');wideScreen.addEventListener('change',e=>{if(e.matches)closeMenu();});
 const navObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)document.querySelectorAll('.nav-wrap nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));},{rootMargin:'-15% 0px -65% 0px'});
@@ -264,7 +265,7 @@ function setupCarousel(shell){
  const position=shell.querySelector('[data-carousel-position]');
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
  let playing=!reduceMotion.matches;
- let inView=false;let hovered=false;let focused=false;let updatePending=false;
+ let inView=false;let hovered=false;let focused=false;let touching=false;let touchTimer;let updatePending=false;
  const behavior=()=>reduceMotion.matches?'instant':'smooth';
  function update(){
   const cards=[...track.children].filter(card=>card.matches('article'));
@@ -297,10 +298,16 @@ function setupCarousel(shell){
  track.addEventListener('carousel:reset',()=>{track.scrollTo({left:0,behavior:'instant'});scheduleUpdate();});
  shell.addEventListener('mouseenter',()=>{hovered=true;});shell.addEventListener('mouseleave',()=>{hovered=false;});
  shell.addEventListener('focusin',()=>{focused=true;});shell.addEventListener('focusout',()=>{focused=false;});
+ const endTouch=()=>{clearTimeout(touchTimer);touchTimer=setTimeout(()=>{touching=false;},3500);};
+ shell.addEventListener('pointerdown',()=>{clearTimeout(touchTimer);touching=true;},{passive:true});
+ shell.addEventListener('pointerup',endTouch,{passive:true});
+ shell.addEventListener('pointercancel',endTouch,{passive:true});
+ shell.addEventListener('touchstart',()=>{clearTimeout(touchTimer);touching=true;},{passive:true});
+ shell.addEventListener('touchend',endTouch,{passive:true});
  reduceMotion.addEventListener('change',()=>{playing=!reduceMotion.matches;});
  new ResizeObserver(scheduleUpdate).observe(track);
  new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;},{threshold:.25}).observe(track);
- setInterval(()=>{if(playing&&inView&&!hovered&&!focused&&!document.hidden&&!document.querySelector('dialog[open]')&&track.scrollWidth>track.clientWidth+3)advance(1,true);},4000);
+ setInterval(()=>{if(playing&&inView&&!hovered&&!focused&&!touching&&!document.hidden&&!document.querySelector('dialog[open]')&&track.scrollWidth>track.clientWidth+3)advance(1,true);},4000);
  update();
 }
 document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
@@ -323,6 +330,7 @@ pageChromeObserver.observe(document.querySelector('.header'));
 pageChromeObserver.observe(document.querySelector('.sticky-enrol'));
 window.addEventListener('resize',queueChromeMeasurement,{passive:true});
 window.addEventListener('orientationchange',queueChromeMeasurement,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',queueChromeMeasurement,{passive:true});
 if(document.fonts)document.fonts.ready.then(queueChromeMeasurement);
 measurePageChrome();
 
@@ -357,10 +365,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 
 // Rotate the promotional strip without changing the visitor's form selection.
+let stripTouching=false;let stripTouchTimer;
+const endStripTouch=()=>{clearTimeout(stripTouchTimer);stripTouchTimer=setTimeout(()=>{stripTouching=false;},3500);};
 stripElement.addEventListener('mouseenter',()=>{stripHovered=true;});
 stripElement.addEventListener('mouseleave',()=>{stripHovered=false;});
+stripElement.addEventListener('pointerdown',()=>{clearTimeout(stripTouchTimer);stripTouching=true;},{passive:true});
+stripElement.addEventListener('pointerup',endStripTouch,{passive:true});
+stripElement.addEventListener('pointercancel',endStripTouch,{passive:true});
 stripMotion.addEventListener('change',()=>{stripPlaying=!stripMotion.matches;});
 setInterval(()=>{
- if(!stripPlaying||stripHovered||document.hidden||stripElement.contains(document.activeElement)||document.querySelector('dialog[open]')||document.getElementById('lead-form').contains(document.activeElement))return;
+ if(!stripPlaying||stripHovered||stripTouching||document.hidden||stripElement.contains(document.activeElement)||document.querySelector('dialog[open]')||document.getElementById('lead-form').contains(document.activeElement))return;
  showStripCourse(courses[(courses.indexOf(stripCourse)+1)%courses.length],true);
 },6000);

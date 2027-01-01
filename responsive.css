@@ -179,7 +179,8 @@ footer > div a { display: inline-flex; min-height: 44px; align-items: center; }
 .cohort-caption p { font-size: .6875rem; }
 
 /* Safe-area aware enquiry bar, kept clear of page content. */
-.sticky-enrol { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sticky-enrol { padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.header, .announcement { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .sticky-enrol .container { width: min(1240px, calc(100% - var(--page-gutter) * 2)); min-height: 82px; gap: 20px; }
 .sticky-info strong { font-size: .875rem; line-height: 1.5; }
 .sticky-info small { font-size: .6875rem; }
@@ -191,16 +192,16 @@ footer > div a { display: inline-flex; min-height: 44px; align-items: center; }
 .sticky-label-short, .sticky-mobile-price { display: none; }
 
 /* The close control stays available while dialog contents scroll. */
-dialog, #achiever-dialog { padding: 0; overflow: hidden; width: min(550px, calc(100% - 32px)); max-height: calc(100dvh - 32px); }
+dialog, #achiever-dialog { padding: 0; overflow: hidden; width: min(550px, calc(100% - 32px)); max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
 #achiever-dialog { width: min(840px, calc(100% - 32px)); }
-#dialog-content, #achiever-dialog-content { padding: 38px 32px 30px; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
+#dialog-content, #achiever-dialog-content { padding: 38px 32px 30px; max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 dialog .dialog-close { z-index: 3; width: 40px; height: 40px; top: 10px; right: 10px; background: #f0f1f8f5; }
 #dialog-content > .eyebrow, .student-result-info > .eyebrow { padding-right: 24px; }
 dialog h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
 dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul { font-size: .8125rem; line-height: 1.8; }
 .student-result-info h3 { font-size: .875rem; }
 .student-result-layout { gap: 26px; }
-.gallery-heading, .hero-with-form .lead-card, section[id] { scroll-margin-top: 0; }
+.gallery-heading, .hero-with-form .lead-card, section[id] { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 @media (max-width: 1199px) {
   .batch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -287,7 +288,7 @@ dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul 
   .gallery-toolbar { align-items: start; flex-direction: column; }
   .gallery-toolbar .filter-group button { padding-inline: 10px; font-size: .6875rem; }
   .faculty-section .carousel-shell .faculty-credential { min-height: 5.4em; }
-  .cohort-image { aspect-ratio: auto; overflow-x: auto; }
+  .cohort-image { aspect-ratio: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
   .cohort-image img { width: 710px; height: 336px; max-width: none; object-fit: cover; object-position: top; }
   .swipe-hint { display: block; font-size: .625rem; }
   .sticky-enrol .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 80px; gap: 12px; }
@@ -333,23 +334,28 @@ dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul 
   .carousel-play { min-width: 99px; padding-inline: 8px; }
   .carousel-controls { gap: 7px; }
   .carousel-arrow { width: 44px; height: 44px; }
-  .table-wrap th:first-child, .table-wrap td:first-child { min-width: 150px; width: 150px; }
+  .table-wrap th:first-child, .table-wrap td:first-child { min-width: 132px; width: 38%; max-width: 180px; }
   .closing .eyebrow { max-width: 26ch; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .nav-wrap { height: 60px; }
+  .nav-wrap { height: 58px; }
   .announcement { display: none; }
-  .hero-with-form .hero-grid { padding-block: 28px; }
+  .hero-with-form .hero-grid { padding-block: 24px; }
   .carousel-track > article { flex-basis: clamp(190px, 28vw, 250px); }
-  .sticky-enrol .container { min-height: 66px; }
+  .sticky-enrol .container { display: flex; flex-direction: row; align-items: center; justify-content: space-between; min-height: 58px; padding-block: 6px; gap: 14px; }
+  .sticky-info { flex: 1; min-width: 0; }
+  .sticky-info small { display: none; }
+  .sticky-actions { width: auto; flex-shrink: 0; }
+  .sticky-enrol #sticky-link { width: auto; min-height: 40px; padding: 8px 14px; white-space: nowrap; }
   .student-result-photo img { max-height: 58dvh; }
   #dialog-content, #achiever-dialog-content { padding-top: 36px; }
 }
 @media (hover: none) and (pointer: coarse) {
-  body:has(#lead-form input:focus) .sticky-enrol { visibility: hidden; pointer-events: none; }
+  body:has(#lead-form input:focus, #lead-form select:focus, #lead-form textarea:focus, #achiever-search:focus) .sticky-enrol { visibility: hidden; pointer-events: none; }
 }
 @supports not (height: 100dvh) {
   dialog, #achiever-dialog, #dialog-content, #achiever-dialog-content { max-height: calc(100vh - 32px); }
+  .mobile-nav { max-height: calc(100vh - var(--header-height) - var(--sticky-height)); }
 }
 
 @media (max-width: 959px) {
@@ -438,7 +444,7 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
 .closing{border-radius:8px;}
 .faculty-section .carousel-shell .faculty-card{border:1px solid #e2e4ea;border-radius:8px;box-shadow:none;}
 .motion-reveal{opacity:1;transform:none;transition:none;}
-@media(max-width:600px){#results .achiever-photo{width:136px;height:136px;margin-top:22px;}#results .achiever-info{min-height:144px;}#results .carousel-track>article{flex-basis:76%;max-width:280px;}}
+@media(max-width:600px){#results .achiever-photo{width:136px;height:136px;margin-top:22px;}#results .achiever-info{min-height:144px;}#results .carousel-track>article,.faculty-section .carousel-shell .carousel-track>article{flex-basis:min(82%,280px);max-width:280px;}}
 
 /* Faculty directory: consistent headshots and aligned professional profiles. */
 .faculty-section .carousel-shell .faculty-card{display:flex;flex-direction:column;align-items:center;padding:24px 20px 14px;text-align:center;background:#fff;border:1px solid #e2e4ea;border-radius:8px;box-shadow:none;}
@@ -524,23 +530,23 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
  .hero-with-form .hero-grid{grid-template-columns:1fr;gap:32px;padding-block:36px;}
  .hero-with-form .hero-copy{max-width:620px;justify-self:center;}
  .hero-with-form .lead-card{max-width:620px;justify-self:center;}
- .hero-with-form h1{font-size:46px;}
+ .hero-with-form h1{font-size:clamp(2.25rem,6.5vw,3rem);}
 }
 @media(max-width:600px){
  .hero-with-form .hero-grid{gap:28px;padding-block:28px 32px;}
- .hero-with-form h1{font-size:38px;letter-spacing:-1.3px;margin:16px 0 18px;}
+ .hero-with-form h1{font-size:clamp(2rem,8.8vw,2.75rem);letter-spacing:-1.2px;margin:16px 0 18px;}
  .hero-with-form .hero-description{font-size:14px;line-height:1.8;}
  .hero-benefits{margin:20px 0;gap:9px;}
- .hero-benefits li{font-size:12px;}
+ .hero-benefits li{font-size:13px;}
  .hero-with-form .hero-starting-fee{margin:20px 0;padding-top:18px;}
- .hero-with-form .hero-starting-fee strong{font-size:28px;}
+ .hero-with-form .hero-starting-fee strong{font-size:clamp(1.625rem,6vw,1.875rem);}
  .hero-with-form .hero-actions{flex-direction:row;justify-content:flex-start;}
  .hero-with-form .hero-actions .button{width:auto;font-size:13px;padding-inline:16px;}
- .hero-with-form .lead-card{padding:24px 20px;border-radius:8px;}
- .hero-with-form .lead-title{font-size:23px;}
+ .hero-with-form .lead-card{padding:clamp(20px,5vw,26px);border-radius:8px;}
+ .hero-with-form .lead-title{font-size:clamp(1.3125rem,5.2vw,1.5rem);}
  .hero-with-form .lead-subtitle{font-size:12px;margin-bottom:20px;}
 }
-@media(max-width:359px){.hero-with-form h1{font-size:34px;}.hero-with-form .lead-card{padding:22px 16px;}.hero-with-form .hero-actions{gap:10px 18px;}.hero-with-form .hero-actions .text-link{font-size:12px;}}
+@media(max-width:359px){.hero-with-form .lead-card{padding:20px 16px;}.hero-with-form .hero-actions{gap:10px 16px;}.hero-with-form .hero-actions .text-link{font-size:12px;}}
 
 /* Batch comparison: aligned fees and explicit feature availability. */
 .comparison-section{background:#f8f9fb;border-block:1px solid #e5e7ee;}
@@ -584,7 +590,11 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
  .mobile-compare-feature dd>span{font-size:12px;line-height:1.8;color:#687287;}
  .mobile-compare-feature dd>span+span{border-left:1px solid #e9ebf0;}
  .mobile-compare-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px;}
- .mobile-compare-actions .comparison-details{width:100%;font-size:12px;padding:9px 4px;}
+ .mobile-compare-actions .comparison-details{width:100%;font-size:12px;padding:9px 6px;}
+}
+@media(max-width:359px){
+ .mobile-compare-pickers{grid-template-columns:minmax(0,1fr);gap:10px;}
+ .mobile-compare-actions{grid-template-columns:minmax(0,1fr);gap:10px;}
 }
 
 /* Automatically rotating batch strip; controls remain still while details slide. */

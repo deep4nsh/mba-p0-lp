@@ -46,7 +46,7 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(24px, 6vw, 80px) 16px;
+  padding: clamp(24px, 6vw, 80px) max(16px, env(safe-area-inset-right, 0px)) max(clamp(24px, 6vw, 80px), env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background-color: #ffffff;
   background-image:
     linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),

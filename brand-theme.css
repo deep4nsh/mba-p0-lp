@@ -50,7 +50,7 @@ body {
   color: var(--pw-text);
   font-family: var(--pw-font-sans);
   -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(var(--sticky-height) + env(safe-area-inset-bottom, 0px) + 1rem);
+  padding-bottom: calc(var(--sticky-height) + 1rem);
 }
 
 h1, h2, h3, h4,
@@ -600,7 +600,7 @@ summary:focus-visible,
 
 .batch-card-labels {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
@@ -1071,6 +1071,7 @@ dialog,
   border: 2px solid var(--pw-border-strong);
   border-radius: 1.25rem;
   box-shadow: 0 24px 64px rgba(17, 17, 17, 0.25);
+  overscroll-behavior-y: contain;
 }
 
 dialog .dialog-close,
@@ -1113,9 +1114,24 @@ dialog .dialog-close:hover,
     font-size: 0.875rem;
   }
 
+  .hero-with-form .hero-starting-fee {
+    width: 100%;
+    max-width: none;
+  }
+
   .closing {
     border-radius: 1rem;
   }
+}
+
+@media (max-width: 479px) {
+  .help-strip .text-link {
+    margin-left: 0;
+  }
+}
+
+.carousel-track {
+  touch-action: pan-x pan-y;
 }
 
 @media (max-width: 380px) {

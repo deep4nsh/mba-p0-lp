@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="Compare PW MBA Wallah CAT 2027 batches. Explore Core, Pioneer in English and Hinglish, and Pro for CAT + OMETs. Compare course details and request personalised batch guidance on this page.">
   <meta name="theme-color" content="#162d75"><title>CAT 2027 Batches | PW MBA Wallah</title>
   <link rel="icon" href="assets/mba-wallah-logo.jpg">
@@ -236,7 +236,8 @@ footer > div a { display: inline-flex; min-height: 44px; align-items: center; }
 .cohort-caption p { font-size: .6875rem; }
 
 /* Safe-area aware enquiry bar, kept clear of page content. */
-.sticky-enrol { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sticky-enrol { padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.header, .announcement { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .sticky-enrol .container { width: min(1240px, calc(100% - var(--page-gutter) * 2)); min-height: 82px; gap: 20px; }
 .sticky-info strong { font-size: .875rem; line-height: 1.5; }
 .sticky-info small { font-size: .6875rem; }
@@ -248,16 +249,16 @@ footer > div a { display: inline-flex; min-height: 44px; align-items: center; }
 .sticky-label-short, .sticky-mobile-price { display: none; }
 
 /* The close control stays available while dialog contents scroll. */
-dialog, #achiever-dialog { padding: 0; overflow: hidden; width: min(550px, calc(100% - 32px)); max-height: calc(100dvh - 32px); }
+dialog, #achiever-dialog { padding: 0; overflow: hidden; width: min(550px, calc(100% - 32px)); max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
 #achiever-dialog { width: min(840px, calc(100% - 32px)); }
-#dialog-content, #achiever-dialog-content { padding: 38px 32px 30px; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
+#dialog-content, #achiever-dialog-content { padding: 38px 32px 30px; max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 dialog .dialog-close { z-index: 3; width: 40px; height: 40px; top: 10px; right: 10px; background: #f0f1f8f5; }
 #dialog-content > .eyebrow, .student-result-info > .eyebrow { padding-right: 24px; }
 dialog h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
 dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul { font-size: .8125rem; line-height: 1.8; }
 .student-result-info h3 { font-size: .875rem; }
 .student-result-layout { gap: 26px; }
-.gallery-heading, .hero-with-form .lead-card, section[id] { scroll-margin-top: 0; }
+.gallery-heading, .hero-with-form .lead-card, section[id] { scroll-margin-top: calc(var(--header-height) + 1rem); }
 
 @media (max-width: 1199px) {
   .batch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -344,7 +345,7 @@ dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul 
   .gallery-toolbar { align-items: start; flex-direction: column; }
   .gallery-toolbar .filter-group button { padding-inline: 10px; font-size: .6875rem; }
   .faculty-section .carousel-shell .faculty-credential { min-height: 5.4em; }
-  .cohort-image { aspect-ratio: auto; overflow-x: auto; }
+  .cohort-image { aspect-ratio: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
   .cohort-image img { width: 710px; height: 336px; max-width: none; object-fit: cover; object-position: top; }
   .swipe-hint { display: block; font-size: .625rem; }
   .sticky-enrol .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 80px; gap: 12px; }
@@ -390,23 +391,28 @@ dialog p, dialog dl, dialog ul, .student-result-info p, .student-result-info ul 
   .carousel-play { min-width: 99px; padding-inline: 8px; }
   .carousel-controls { gap: 7px; }
   .carousel-arrow { width: 44px; height: 44px; }
-  .table-wrap th:first-child, .table-wrap td:first-child { min-width: 150px; width: 150px; }
+  .table-wrap th:first-child, .table-wrap td:first-child { min-width: 132px; width: 38%; max-width: 180px; }
   .closing .eyebrow { max-width: 26ch; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .nav-wrap { height: 60px; }
+  .nav-wrap { height: 58px; }
   .announcement { display: none; }
-  .hero-with-form .hero-grid { padding-block: 28px; }
+  .hero-with-form .hero-grid { padding-block: 24px; }
   .carousel-track > article { flex-basis: clamp(190px, 28vw, 250px); }
-  .sticky-enrol .container { min-height: 66px; }
+  .sticky-enrol .container { display: flex; flex-direction: row; align-items: center; justify-content: space-between; min-height: 58px; padding-block: 6px; gap: 14px; }
+  .sticky-info { flex: 1; min-width: 0; }
+  .sticky-info small { display: none; }
+  .sticky-actions { width: auto; flex-shrink: 0; }
+  .sticky-enrol #sticky-link { width: auto; min-height: 40px; padding: 8px 14px; white-space: nowrap; }
   .student-result-photo img { max-height: 58dvh; }
   #dialog-content, #achiever-dialog-content { padding-top: 36px; }
 }
 @media (hover: none) and (pointer: coarse) {
-  body:has(#lead-form input:focus) .sticky-enrol { visibility: hidden; pointer-events: none; }
+  body:has(#lead-form input:focus, #lead-form select:focus, #lead-form textarea:focus, #achiever-search:focus) .sticky-enrol { visibility: hidden; pointer-events: none; }
 }
 @supports not (height: 100dvh) {
   dialog, #achiever-dialog, #dialog-content, #achiever-dialog-content { max-height: calc(100vh - 32px); }
+  .mobile-nav { max-height: calc(100vh - var(--header-height) - var(--sticky-height)); }
 }
 
 @media (max-width: 959px) {
@@ -495,7 +501,7 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
 .closing{border-radius:8px;}
 .faculty-section .carousel-shell .faculty-card{border:1px solid #e2e4ea;border-radius:8px;box-shadow:none;}
 .motion-reveal{opacity:1;transform:none;transition:none;}
-@media(max-width:600px){#results .achiever-photo{width:136px;height:136px;margin-top:22px;}#results .achiever-info{min-height:144px;}#results .carousel-track>article{flex-basis:76%;max-width:280px;}}
+@media(max-width:600px){#results .achiever-photo{width:136px;height:136px;margin-top:22px;}#results .achiever-info{min-height:144px;}#results .carousel-track>article,.faculty-section .carousel-shell .carousel-track>article{flex-basis:min(82%,280px);max-width:280px;}}
 
 /* Faculty directory: consistent headshots and aligned professional profiles. */
 .faculty-section .carousel-shell .faculty-card{display:flex;flex-direction:column;align-items:center;padding:24px 20px 14px;text-align:center;background:#fff;border:1px solid #e2e4ea;border-radius:8px;box-shadow:none;}
@@ -581,23 +587,23 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
  .hero-with-form .hero-grid{grid-template-columns:1fr;gap:32px;padding-block:36px;}
  .hero-with-form .hero-copy{max-width:620px;justify-self:center;}
  .hero-with-form .lead-card{max-width:620px;justify-self:center;}
- .hero-with-form h1{font-size:46px;}
+ .hero-with-form h1{font-size:clamp(2.25rem,6.5vw,3rem);}
 }
 @media(max-width:600px){
  .hero-with-form .hero-grid{gap:28px;padding-block:28px 32px;}
- .hero-with-form h1{font-size:38px;letter-spacing:-1.3px;margin:16px 0 18px;}
+ .hero-with-form h1{font-size:clamp(2rem,8.8vw,2.75rem);letter-spacing:-1.2px;margin:16px 0 18px;}
  .hero-with-form .hero-description{font-size:14px;line-height:1.8;}
  .hero-benefits{margin:20px 0;gap:9px;}
- .hero-benefits li{font-size:12px;}
+ .hero-benefits li{font-size:13px;}
  .hero-with-form .hero-starting-fee{margin:20px 0;padding-top:18px;}
- .hero-with-form .hero-starting-fee strong{font-size:28px;}
+ .hero-with-form .hero-starting-fee strong{font-size:clamp(1.625rem,6vw,1.875rem);}
  .hero-with-form .hero-actions{flex-direction:row;justify-content:flex-start;}
  .hero-with-form .hero-actions .button{width:auto;font-size:13px;padding-inline:16px;}
- .hero-with-form .lead-card{padding:24px 20px;border-radius:8px;}
- .hero-with-form .lead-title{font-size:23px;}
+ .hero-with-form .lead-card{padding:clamp(20px,5vw,26px);border-radius:8px;}
+ .hero-with-form .lead-title{font-size:clamp(1.3125rem,5.2vw,1.5rem);}
  .hero-with-form .lead-subtitle{font-size:12px;margin-bottom:20px;}
 }
-@media(max-width:359px){.hero-with-form h1{font-size:34px;}.hero-with-form .lead-card{padding:22px 16px;}.hero-with-form .hero-actions{gap:10px 18px;}.hero-with-form .hero-actions .text-link{font-size:12px;}}
+@media(max-width:359px){.hero-with-form .lead-card{padding:20px 16px;}.hero-with-form .hero-actions{gap:10px 16px;}.hero-with-form .hero-actions .text-link{font-size:12px;}}
 
 /* Batch comparison: aligned fees and explicit feature availability. */
 .comparison-section{background:#f8f9fb;border-block:1px solid #e5e7ee;}
@@ -641,7 +647,11 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
  .mobile-compare-feature dd>span{font-size:12px;line-height:1.8;color:#687287;}
  .mobile-compare-feature dd>span+span{border-left:1px solid #e9ebf0;}
  .mobile-compare-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px;}
- .mobile-compare-actions .comparison-details{width:100%;font-size:12px;padding:9px 4px;}
+ .mobile-compare-actions .comparison-details{width:100%;font-size:12px;padding:9px 6px;}
+}
+@media(max-width:359px){
+ .mobile-compare-pickers{grid-template-columns:minmax(0,1fr);gap:10px;}
+ .mobile-compare-actions{grid-template-columns:minmax(0,1fr);gap:10px;}
 }
 
 /* Automatically rotating batch strip; controls remain still while details slide. */
@@ -671,7 +681,6 @@ body:has(#faculty-dialog[open]){overflow:hidden;}
 }
 
 .sticky-strip-controls[hidden]{display:none;}
-
 /* === brand-theme.css === */
 /* PW MBA Wallah brand theme & widget/mobile polish for P0.
    Loaded after styles.css and responsive.css so all layout, carousel,
@@ -725,7 +734,7 @@ body {
   color: var(--pw-text);
   font-family: var(--pw-font-sans);
   -webkit-font-smoothing: antialiased;
-  padding-bottom: calc(var(--sticky-height) + env(safe-area-inset-bottom, 0px) + 1rem);
+  padding-bottom: calc(var(--sticky-height) + 1rem);
 }
 
 h1, h2, h3, h4,
@@ -1275,7 +1284,7 @@ summary:focus-visible,
 
 .batch-card-labels {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
@@ -1746,6 +1755,7 @@ dialog,
   border: 2px solid var(--pw-border-strong);
   border-radius: 1.25rem;
   box-shadow: 0 24px 64px rgba(17, 17, 17, 0.25);
+  overscroll-behavior-y: contain;
 }
 
 dialog .dialog-close,
@@ -1788,9 +1798,24 @@ dialog .dialog-close:hover,
     font-size: 0.875rem;
   }
 
+  .hero-with-form .hero-starting-fee {
+    width: 100%;
+    max-width: none;
+  }
+
   .closing {
     border-radius: 1rem;
   }
+}
+
+@media (max-width: 479px) {
+  .help-strip .text-link {
+    margin-left: 0;
+  }
+}
+
+.carousel-track {
+  touch-action: pan-x pan-y;
 }
 
 @media (max-width: 380px) {
@@ -1819,7 +1844,6 @@ dialog .dialog-close:hover,
     transition: none !important;
   }
 }
-
 </style>
 </head>
 <body>
@@ -3224,6 +3248,7 @@ const menuButton=document.querySelector('.menu-button');const mobileNav=document
 function closeMenu(){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');mobileNav.hidden=true;}
 menuButton.addEventListener('click',()=>{const isOpen=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!isOpen));menuButton.setAttribute('aria-label',isOpen?'Open navigation':'Close navigation');mobileNav.hidden=isOpen;});
 mobileNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+document.addEventListener('click',e=>{if(!mobileNav.hidden&&!e.target.closest('.header'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 const wideScreen=matchMedia('(min-width: 1000px)');wideScreen.addEventListener('change',e=>{if(e.matches)closeMenu();});
 const navObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)document.querySelectorAll('.nav-wrap nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));},{rootMargin:'-15% 0px -65% 0px'});
@@ -3346,7 +3371,7 @@ function setupCarousel(shell){
  const position=shell.querySelector('[data-carousel-position]');
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
  let playing=!reduceMotion.matches;
- let inView=false;let hovered=false;let focused=false;let updatePending=false;
+ let inView=false;let hovered=false;let focused=false;let touching=false;let touchTimer;let updatePending=false;
  const behavior=()=>reduceMotion.matches?'instant':'smooth';
  function update(){
   const cards=[...track.children].filter(card=>card.matches('article'));
@@ -3379,10 +3404,16 @@ function setupCarousel(shell){
  track.addEventListener('carousel:reset',()=>{track.scrollTo({left:0,behavior:'instant'});scheduleUpdate();});
  shell.addEventListener('mouseenter',()=>{hovered=true;});shell.addEventListener('mouseleave',()=>{hovered=false;});
  shell.addEventListener('focusin',()=>{focused=true;});shell.addEventListener('focusout',()=>{focused=false;});
+ const endTouch=()=>{clearTimeout(touchTimer);touchTimer=setTimeout(()=>{touching=false;},3500);};
+ shell.addEventListener('pointerdown',()=>{clearTimeout(touchTimer);touching=true;},{passive:true});
+ shell.addEventListener('pointerup',endTouch,{passive:true});
+ shell.addEventListener('pointercancel',endTouch,{passive:true});
+ shell.addEventListener('touchstart',()=>{clearTimeout(touchTimer);touching=true;},{passive:true});
+ shell.addEventListener('touchend',endTouch,{passive:true});
  reduceMotion.addEventListener('change',()=>{playing=!reduceMotion.matches;});
  new ResizeObserver(scheduleUpdate).observe(track);
  new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;},{threshold:.25}).observe(track);
- setInterval(()=>{if(playing&&inView&&!hovered&&!focused&&!document.hidden&&!document.querySelector('dialog[open]')&&track.scrollWidth>track.clientWidth+3)advance(1,true);},4000);
+ setInterval(()=>{if(playing&&inView&&!hovered&&!focused&&!touching&&!document.hidden&&!document.querySelector('dialog[open]')&&track.scrollWidth>track.clientWidth+3)advance(1,true);},4000);
  update();
 }
 document.querySelectorAll('[data-carousel]').forEach(setupCarousel);
@@ -3405,6 +3436,7 @@ pageChromeObserver.observe(document.querySelector('.header'));
 pageChromeObserver.observe(document.querySelector('.sticky-enrol'));
 window.addEventListener('resize',queueChromeMeasurement,{passive:true});
 window.addEventListener('orientationchange',queueChromeMeasurement,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',queueChromeMeasurement,{passive:true});
 if(document.fonts)document.fonts.ready.then(queueChromeMeasurement);
 measurePageChrome();
 
@@ -3439,13 +3471,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 
 // Rotate the promotional strip without changing the visitor's form selection.
+let stripTouching=false;let stripTouchTimer;
+const endStripTouch=()=>{clearTimeout(stripTouchTimer);stripTouchTimer=setTimeout(()=>{stripTouching=false;},3500);};
 stripElement.addEventListener('mouseenter',()=>{stripHovered=true;});
 stripElement.addEventListener('mouseleave',()=>{stripHovered=false;});
+stripElement.addEventListener('pointerdown',()=>{clearTimeout(stripTouchTimer);stripTouching=true;},{passive:true});
+stripElement.addEventListener('pointerup',endStripTouch,{passive:true});
+stripElement.addEventListener('pointercancel',endStripTouch,{passive:true});
 stripMotion.addEventListener('change',()=>{stripPlaying=!stripMotion.matches;});
 setInterval(()=>{
- if(!stripPlaying||stripHovered||document.hidden||stripElement.contains(document.activeElement)||document.querySelector('dialog[open]')||document.getElementById('lead-form').contains(document.activeElement))return;
+ if(!stripPlaying||stripHovered||stripTouching||document.hidden||stripElement.contains(document.activeElement)||document.querySelector('dialog[open]')||document.getElementById('lead-form').contains(document.activeElement))return;
  showStripCourse(courses[(courses.indexOf(stripCourse)+1)%courses.length],true);
 },6000);
-
 </script>
 </body></html>
