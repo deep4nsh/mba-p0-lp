@@ -1,0 +1,1141 @@
+/* PW MBA Wallah brand theme & widget/mobile polish for P0.
+   Loaded after styles.css and responsive.css so all layout, carousel,
+   dialog, and responsive mechanics work cleanly with zero overrides leaking.
+   No external redirects. */
+
+:root {
+  --pw-bg: #ffffff;
+  --pw-surface: #ffffff;
+  --pw-surface-alt: #f8f9fa;
+  --pw-border: #e4e4e7;
+  --pw-border-strong: #111111;
+  --pw-text: #111111;
+  --pw-text-muted: #52525b;
+  --pw-text-dim: #71717a;
+  --pw-navy: #162d75;
+  --pw-navy-hover: #102158;
+  --pw-navy-soft: #eef3fc;
+  --pw-navy-border: rgba(22, 45, 117, 0.28);
+  --pw-gold: #c9a227;
+  --pw-gold-soft: #fbf6e4;
+  --pw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pw-font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pw-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Override base P0 tokens */
+  --ink: var(--pw-navy);
+  --text: var(--pw-text);
+  --muted: var(--pw-text-muted);
+  --line: var(--pw-border);
+  --cream: var(--pw-surface-alt);
+  --gold: var(--pw-gold);
+  --pale: var(--pw-navy-soft);
+  --white: #ffffff;
+}
+
+/* Base typography, overflow guard & crisp canvas */
+html,
+body {
+  overflow-x: clip;
+}
+
+main,
+section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--pw-bg);
+  color: var(--pw-text);
+  font-family: var(--pw-font-sans);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(var(--sticky-height) + env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+h1, h2, h3, h4,
+.lead-title,
+.card-fee strong,
+.proof-number > strong,
+.hero-starting-fee strong,
+.comparison-fee,
+.sticky-fee strong,
+.student-score,
+.mobile-compare-prices strong {
+  font-family: var(--pw-font-display);
+  color: var(--pw-text);
+}
+
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+p {
+  color: var(--pw-text-muted);
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--pw-gold);
+  outline-offset: 3px;
+}
+
+/* Signature monospace eyebrows & technical tags */
+.eyebrow,
+.announcement-copy,
+.band-intro,
+.batch-card-labels span,
+.subject-index,
+.subject-label,
+.tiny-tag,
+.cohort-caption > span,
+.fee-date,
+.card-fee small,
+.hero-starting-fee small,
+.proof-number > small,
+.live-note,
+.terms-grid article > span,
+.roadmap-grid article > span,
+.carousel-position,
+.sticky-strip-controls > span {
+  font-family: var(--pw-font-mono);
+}
+
+.eyebrow {
+  color: var(--pw-navy);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--pw-gold);
+  flex-shrink: 0;
+}
+
+/* Announcement strip */
+.announcement {
+  background: #111111;
+  color: #f4f4f5;
+  border-bottom: 1px solid #27272a;
+}
+
+.announcement-copy {
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.announcement a {
+  color: #f3d673;
+  font-weight: 600;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.announcement a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Frosted sticky navbar matching main site */
+.header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.nav-wrap nav {
+  gap: 0.35rem;
+}
+
+.nav-wrap nav a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pw-text-muted);
+  border: 1px solid transparent;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-wrap nav a:hover {
+  color: var(--pw-text);
+  background: #f4f4f5;
+}
+
+.nav-wrap nav a.active {
+  color: var(--pw-navy);
+  background: var(--pw-navy-soft);
+  border-color: var(--pw-navy-border);
+  font-weight: 600;
+}
+
+.nav-wrap nav a.active::after {
+  display: none;
+}
+
+.mobile-nav {
+  background: #ffffff;
+  border-bottom: 1px solid var(--pw-border);
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.08);
+  padding: 0.75rem var(--page-gutter) 1rem;
+  gap: 0.25rem;
+}
+
+.mobile-nav a {
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a:active {
+  background: var(--pw-navy-soft);
+  color: var(--pw-navy);
+}
+
+/* Override responsive.css menu-button reset so it stays crisp from 320px–999px */
+.header .menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--pw-border);
+  border-radius: 0.65rem;
+  background: var(--pw-surface-alt);
+  color: var(--pw-text);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.header .menu-button:hover {
+  border-color: var(--pw-navy);
+  color: var(--pw-navy);
+}
+
+@media (max-width: 999px) {
+  .header .menu-button {
+    display: inline-flex;
+  }
+}
+
+/* Tactile pill buttons matching main site — override responsive.css 5px radii */
+.button,
+.hero-with-form .hero-actions .button,
+.hero-with-form .lead-submit,
+.batch-grid .card-cta,
+.sticky-actions .button,
+.closing .button,
+.mentor-enquire {
+  border-radius: 9999px;
+  background: var(--pw-navy);
+  color: #ffffff;
+  border: 1px solid var(--pw-navy-hover);
+  font-family: var(--pw-font-sans);
+  font-weight: 600;
+  box-shadow: 0 3px 0 #0b1742, 0 6px 14px rgba(22, 45, 117, 0.2);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.16s ease;
+}
+
+.button:hover,
+.hero-with-form .hero-actions .button:hover,
+.hero-with-form .lead-submit:hover,
+.batch-grid .card-cta:hover,
+.sticky-actions .button:hover {
+  background: var(--pw-navy-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #0b1742, 0 10px 20px rgba(22, 45, 117, 0.26);
+}
+
+.button:active,
+.hero-with-form .hero-actions .button:active,
+.hero-with-form .lead-submit:active,
+.batch-grid .card-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0b1742, 0 2px 6px rgba(22, 45, 117, 0.16);
+}
+
+.button-outline,
+.batch-grid .button-outline.card-cta {
+  background: #ffffff;
+  color: var(--pw-text);
+  border: 1px solid var(--pw-border-strong);
+  box-shadow: 0 3px 0 var(--pw-border-strong);
+}
+
+.button-outline:hover,
+.batch-grid .button-outline.card-cta:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+  box-shadow: 0 5px 0 #27272a, 0 8px 16px rgba(17, 17, 17, 0.14);
+}
+
+.button-outline:active,
+.batch-grid .button-outline.card-cta:active {
+  box-shadow: 0 1px 0 #111111;
+}
+
+.button-light,
+.closing .button-light {
+  background: #ffffff;
+  color: var(--pw-navy);
+  border: 1px solid #ffffff;
+  box-shadow: 0 3px 0 rgba(11, 23, 66, 0.45), 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.button-light:hover,
+.closing .button-light:hover {
+  background: var(--pw-gold-soft);
+  color: #111111;
+  border-color: var(--pw-gold);
+}
+
+.text-link {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+/* Filter pills matching main site — horizontally scrollable on narrow phones */
+.filter-group {
+  background: var(--pw-surface-alt);
+  border: 1px solid var(--pw-border);
+  border-radius: 9999px;
+  padding: 4px;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-group::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-group button {
+  border-radius: 9999px;
+  font-family: var(--pw-font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--pw-text-muted);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-group button:hover {
+  color: var(--pw-text);
+}
+
+.filter-group button.active {
+  background: var(--pw-navy);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 45, 117, 0.22);
+}
+
+/* Engineering grid hero matching main site */
+.hero,
+.hero-with-form {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.hero-with-form h1 {
+  color: var(--pw-text);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.hero-with-form h1 .hero-highlight,
+.hero-highlight {
+  color: var(--pw-navy);
+  text-decoration: underline;
+  text-decoration-color: #111111;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.hero-with-form h1 > span::after {
+  display: none;
+}
+
+.hero-with-form .hero-copy > .eyebrow {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+.hero-with-form .hero-description {
+  color: var(--pw-text-muted);
+}
+
+/* Fix checkmark alignment conflict with responsive.css */
+.hero-with-form .hero-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 1.35rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.hero-with-form .hero-benefits li {
+  position: static;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--pw-text);
+  font-weight: 500;
+}
+
+.hero-with-form .hero-benefits li::before {
+  content: '✓';
+  position: static;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--pw-navy-soft);
+  border: 1px solid var(--pw-navy-border);
+  color: var(--pw-navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex: 0 0 24px;
+}
+
+/* Crisp starting fee callout overriding responsive.css flat style */
+.hero-with-form .hero-starting-fee {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--pw-border);
+  border-left: 4px solid var(--pw-navy);
+  border-radius: 0.875rem;
+  padding: 0.95rem 1.2rem;
+  margin: 1.5rem 0 1.4rem;
+  max-width: 440px;
+  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.04);
+}
+
+.hero-with-form .hero-starting-fee strong {
+  color: var(--pw-navy);
+  line-height: 1.15;
+}
+
+.hero-with-form .hero-starting-fee small {
+  color: var(--pw-text-dim);
+  font-size: 0.65rem;
+}
+
+/* Lead counselling card — override responsive.css 1px/10px style */
+.hero-with-form .lead-card,
+.lead-card {
+  background: #ffffff;
+  border: 2px solid var(--pw-border-strong);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 42px rgba(22, 45, 117, 0.1), 0 6px 0 rgba(22, 45, 117, 0.08);
+}
+
+.hero-with-form .lead-title {
+  color: var(--pw-navy);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-with-form .lead-subtitle {
+  color: var(--pw-text-muted);
+}
+
+.hero-with-form .form-field > label {
+  color: var(--pw-text);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.hero-with-form .form-field > label > span[aria-hidden] {
+  color: var(--pw-navy);
+}
+
+.hero-with-form .form-field input:not([type=checkbox]),
+.hero-with-form .form-field select,
+.hero-with-form .phone-input {
+  background: #f8f9fa;
+  border: 1px solid #d4d4d8;
+  border-radius: 0.65rem;
+  color: var(--pw-text);
+  font-size: 16px;
+}
+
+.hero-with-form .form-field select,
+.mobile-compare-pickers select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #f8f9fa;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23162d75' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+.hero-with-form .form-field input:not([type=checkbox]):focus,
+.hero-with-form .form-field select:focus {
+  background-color: #ffffff;
+  border-color: var(--pw-navy);
+  outline: 2px solid var(--pw-navy-border);
+  outline-offset: 1px;
+}
+
+.hero-with-form .phone-input > span {
+  color: var(--pw-navy);
+  font-weight: 600;
+  border-right-color: #d4d4d8;
+}
+
+.hero-with-form .phone-input input:not([type=checkbox]) {
+  border: 0;
+  background: transparent;
+}
+
+.hero-with-form .phone-input:focus-within {
+  background: #ffffff;
+  border-color: var(--pw-navy);
+  box-shadow: 0 0 0 3px var(--pw-navy-soft);
+}
+
+/* Subject & Proof ribbons */
+.subject-band {
+  background: #162d75;
+  color: #ffffff;
+  border-bottom: 1px solid #102158;
+}
+
+.subject-band span {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.subject-band .band-intro {
+  color: #f3d673;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.subject-band b {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: var(--pw-font-mono);
+  font-weight: 700;
+}
+
+.proof-band {
+  background: var(--pw-surface-alt);
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.proof-number {
+  border-left-color: var(--pw-border);
+}
+
+.proof-number > strong {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+.proof-intro a {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+/* Batch cards — override responsive.css 8px/flat rules */
+.batch-grid .batch-card,
+.batch-grid .batch-card.selected {
+  border: 1px solid var(--pw-border);
+  border-top: 4px solid var(--pw-navy);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.batch-grid .batch-card:hover {
+  border-color: var(--pw-navy);
+  box-shadow: 0 12px 28px rgba(22, 45, 117, 0.1);
+  transform: translateY(-2px);
+}
+
+.batch-grid .batch-card.selected {
+  border-color: var(--pw-navy);
+  box-shadow: 0 0 0 2px var(--pw-navy), 0 12px 28px rgba(22, 45, 117, 0.12);
+}
+
+.batch-card-labels {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.batch-card-labels > span:first-child,
+.batch-card-labels > span:last-child {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.batch-card-labels > span:first-child {
+  border: 1px solid var(--pw-navy-border);
+  background: var(--pw-navy-soft);
+  color: var(--pw-navy);
+}
+
+.batch-card-labels > span:last-child {
+  border: 1px solid var(--pw-border);
+  background: var(--pw-surface-alt);
+  color: var(--pw-text-muted);
+}
+
+.batch-grid .card-fee strong {
+  color: var(--pw-navy);
+}
+
+.batch-grid .card-features li::before {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+.batch-grid .batch-plan-extras {
+  background: var(--pw-surface-alt);
+  border: 1px solid var(--pw-border);
+  border-radius: 0.75rem;
+  padding: 0.85rem 0.9rem;
+}
+
+.batch-grid .batch-plan-extras.has-extras {
+  background: var(--pw-navy-soft);
+  border-color: var(--pw-navy-border);
+}
+
+.batch-grid .batch-plan-extras > strong,
+.batch-grid .batch-plan-extras.has-extras > strong {
+  color: var(--pw-navy);
+}
+
+.batch-grid .batch-plan-extras.has-extras p {
+  color: #334155;
+}
+
+.batch-grid .details-button {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+.help-strip {
+  background: var(--pw-navy-soft);
+  border: 1px solid var(--pw-navy-border);
+  border-radius: 1rem;
+}
+
+.help-icon {
+  background: #ffffff;
+  border: 1px solid var(--pw-navy-border);
+  color: var(--pw-navy);
+  font-family: var(--pw-font-display);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Comparison & Tier tables + Mobile comparison widget */
+.comparison-section,
+.curriculum-section,
+.terms-section {
+  background: var(--pw-surface-alt);
+  border-top: 1px solid var(--pw-border);
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.table-wrap,
+.batch-comparison-table {
+  border: 1px solid var(--pw-border);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.batch-comparison-table thead th {
+  background: #f4f6fa;
+  color: var(--pw-text);
+  font-family: var(--pw-font-display);
+}
+
+.batch-comparison-table thead th:last-child,
+.batch-comparison-table tbody td:last-child,
+.batch-comparison-table .comparison-action-row td:last-child {
+  background: var(--pw-navy-soft);
+}
+
+.comparison-fee {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+.comparison-included {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+.comparison-excluded {
+  color: var(--pw-text-dim);
+}
+
+.comparison-details {
+  border-radius: 9999px;
+  border: 1px solid var(--pw-border-strong);
+  background: #ffffff;
+  color: var(--pw-text);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.comparison-details:hover {
+  background: var(--pw-navy);
+  border-color: var(--pw-navy);
+  color: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .mobile-comparison {
+    border: 1px solid var(--pw-border);
+    border-radius: 1rem;
+    box-shadow: 0 6px 22px rgba(17, 17, 17, 0.04);
+  }
+
+  .mobile-compare-pickers {
+    background: var(--pw-navy-soft);
+    border-bottom: 1px solid var(--pw-navy-border);
+  }
+
+  .mobile-compare-pickers label {
+    color: var(--pw-navy);
+    font-weight: 600;
+    font-family: var(--pw-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mobile-compare-pickers select {
+    border-radius: 0.65rem;
+    border: 1px solid var(--pw-navy-border);
+    background-color: #ffffff;
+    color: var(--pw-text);
+    font-family: var(--pw-font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    padding-right: 40px;
+  }
+
+  .mobile-compare-prices strong {
+    color: var(--pw-navy);
+  }
+
+  .mobile-compare-feature dt {
+    color: var(--pw-text);
+    font-weight: 600;
+  }
+
+  .mobile-compare-actions .comparison-details {
+    border-radius: 9999px;
+  }
+}
+
+/* Experience feature cards */
+.feature {
+  background: var(--pw-surface-alt);
+  border: 1px solid var(--pw-border);
+  border-radius: 1rem;
+}
+
+.feature-large {
+  background: var(--pw-navy-soft);
+  border-color: var(--pw-navy-border);
+}
+
+.feature-icon {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+  border-radius: 0.75rem;
+}
+
+.feature-dark {
+  background: var(--pw-navy);
+  border-color: var(--pw-navy-hover);
+}
+
+.feature-dark h3 {
+  color: #ffffff;
+}
+
+.feature-dark .feature-icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f3d673;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.feature-dark p {
+  color: #dbeafe;
+}
+
+.feature-dark .mini-pill {
+  color: #f3d673;
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.lesson-board {
+  background: var(--pw-navy);
+}
+
+.lesson-board strong {
+  color: #ffffff;
+}
+
+/* Curriculum cards */
+.curriculum-grid article {
+  border: 1px solid var(--pw-border);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.subject-index {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+.curriculum-grid li::before {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+/* Faculty, Achievers & Testimonials — keep 152px/136px headshots intact */
+.faculty-section,
+.testimonials-section {
+  background: #ffffff;
+  border-top: 1px solid var(--pw-border);
+  border-bottom: 1px solid var(--pw-border);
+}
+
+.faculty-section .carousel-shell .faculty-card,
+#results .achiever-card,
+.testimonial-card {
+  border: 1px solid var(--pw-border);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faculty-section .carousel-shell .faculty-card:hover,
+#results .achiever-card:hover,
+.testimonial-card:hover {
+  border-color: var(--pw-navy);
+  box-shadow: 0 10px 24px rgba(22, 45, 117, 0.09);
+}
+
+.faculty-section .carousel-shell .faculty-photo,
+#results .achiever-photo {
+  border: 3px solid var(--pw-navy-soft);
+  box-shadow: 0 4px 14px rgba(22, 45, 117, 0.08);
+}
+
+.faculty-section .carousel-shell .faculty-card > .faculty-experience {
+  background: var(--pw-navy-soft);
+  color: var(--pw-navy);
+  border: 1px solid var(--pw-navy-border);
+  border-radius: 9999px;
+  padding: 0.2rem 0.7rem;
+  display: inline-block;
+  font-family: var(--pw-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.faculty-section .faculty-open {
+  color: var(--pw-navy);
+  font-weight: 600;
+  border-top-color: var(--pw-border);
+}
+
+.faculty-section .faculty-open::after {
+  border-radius: 1rem;
+}
+
+.cohort-feature {
+  border: 1px solid var(--pw-border);
+  border-radius: 1rem;
+}
+
+.cohort-caption {
+  background: #111111;
+  color: #f4f4f5;
+}
+
+.cohort-caption > span {
+  color: #f3d673;
+}
+
+.cohort-caption p {
+  color: #d4d4d8;
+}
+
+#results .percentile-badge {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+.testimonial-person figcaption span {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+.testimonial-mark {
+  color: var(--pw-navy-soft);
+}
+
+/* Carousel controls */
+.carousel-arrow {
+  border-radius: 9999px;
+  border: 1px solid var(--pw-border);
+  background: #ffffff;
+  color: var(--pw-text);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  background: var(--pw-navy);
+  border-color: var(--pw-navy);
+  color: #ffffff;
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* Roadmap & Terms */
+.roadmap-grid article {
+  border-top: 2px solid var(--pw-navy);
+}
+
+.roadmap-grid article > span,
+.terms-grid article > span {
+  color: var(--pw-gold);
+  font-weight: 700;
+}
+
+/* FAQs */
+summary {
+  font-family: var(--pw-font-display);
+  font-weight: 600;
+  color: var(--pw-text);
+}
+
+summary::after {
+  color: var(--pw-navy);
+}
+
+details p a {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+/* Closing banner matching main site navy + grid */
+.closing {
+  background-color: var(--pw-navy);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  border: 1px solid var(--pw-navy-hover);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 50px rgba(22, 45, 117, 0.22);
+}
+
+.closing .eyebrow {
+  color: #f3d673;
+}
+
+.closing .eyebrow::before {
+  background: #f3d673;
+}
+
+.closing h2 {
+  color: #ffffff;
+}
+
+.closing-note {
+  color: #dbeafe;
+  font-family: var(--pw-font-mono);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--pw-border);
+  margin-top: 3rem;
+}
+
+footer > div a {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+/* Sticky bottom batch bar */
+.sticky-enrol {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--pw-border);
+  box-shadow: 0 -8px 28px rgba(17, 17, 17, 0.08);
+}
+
+.sticky-dot {
+  background: var(--pw-gold);
+  box-shadow: 0 0 0 5px rgba(201, 162, 39, 0.2);
+}
+
+.sticky-fee strong,
+.sticky-mobile-price {
+  color: var(--pw-navy);
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .sticky-enrol .container {
+    gap: 8px 10px;
+    padding-block: 10px;
+  }
+
+  .sticky-enrol #sticky-link {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Dialogs */
+dialog,
+#faculty-dialog,
+#achiever-dialog {
+  border: 2px solid var(--pw-border-strong);
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 64px rgba(17, 17, 17, 0.25);
+}
+
+dialog .dialog-close,
+#faculty-dialog .dialog-close {
+  background: rgba(248, 249, 250, 0.95);
+  border: 1px solid var(--pw-border);
+  color: var(--pw-text);
+  border-radius: 9999px;
+}
+
+dialog .dialog-close:hover,
+#faculty-dialog .dialog-close:hover {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.mentor-subject {
+  color: var(--pw-navy);
+  font-weight: 600;
+}
+
+/* Search input matching main site */
+.gallery-search input {
+  border-radius: 9999px;
+  border: 1px solid var(--pw-border);
+  background: #ffffff;
+  font-family: var(--pw-font-sans);
+  padding-inline: 1.125rem;
+}
+
+.gallery-search input:focus {
+  border-color: var(--pw-navy);
+  outline: 2px solid var(--pw-navy-border);
+}
+
+/* Mobile-specific refinements */
+@media (max-width: 700px) {
+  .hero-with-form .hero-benefits li {
+    font-size: 0.875rem;
+  }
+
+  .closing {
+    border-radius: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-with-form .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-with-form .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-with-form .hero-actions .text-link {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .batch-card,
+  .faculty-card,
+  .achiever-card,
+  .carousel-arrow,
+  .sticky-strip-controls button {
+    transition: none !important;
+  }
+}

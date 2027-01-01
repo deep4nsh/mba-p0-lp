@@ -1,0 +1,442 @@
+{
+  "photos": [
+    {
+      "name": "Soumya Sahu",
+      "path": "assets/achievers/soumya-sahu.jpg",
+      "driveId": "1-m7U8HcQB5vGwoEuJJOFLlDeqmI_EgU3"
+    },
+    {
+      "name": "Dhairya Mittal",
+      "path": "assets/achievers/dhairya-mittal.jpg",
+      "driveId": "1nJVQG3NCOCWXzLi1PclfBR7d-0sgJHrK"
+    },
+    {
+      "name": "Prince Ramawat",
+      "path": "assets/achievers/prince-ramawat.jpg",
+      "driveId": "1ihB0vx24PSaZpDAiHVfdOYomrez4sO1P"
+    },
+    {
+      "name": "Aayushi Muley",
+      "path": "assets/achievers/aayushi-muley.jpg",
+      "driveId": "165cKl9iZAlBw_l1SVjBEfsvE85mgEuLv"
+    },
+    {
+      "name": "Sohom Shlok Panda",
+      "path": "assets/achievers/sohom-shlok-panda.jpg",
+      "driveId": "1khZ5K7darVpc7uNhL-5hZAa80qPR0a-B"
+    },
+    {
+      "name": "Aditya Kumar Guha",
+      "path": "assets/achievers/aditya-kumar-guha.jpg",
+      "driveId": "1eHJx37c6wa06SIDgj5XG-CD6EqAeekWf"
+    },
+    {
+      "name": "A Avisekh",
+      "path": "assets/achievers/a-avisekh.jpg",
+      "driveId": "1ywLOyNBgbGVZyMSU3S3GIz76MB3OBEpQ"
+    },
+    {
+      "name": "Arpita Das",
+      "path": "assets/achievers/arpita-das.jpg",
+      "driveId": "182gGBvSAcnI0Jvh5e6hku6jP22wj15yf"
+    },
+    {
+      "name": "Kartikay Bhaskar",
+      "path": "assets/achievers/kartikay-bhaskar.jpg",
+      "driveId": "1nfBVInxiGZ_xKGJmVjHEDWpYJX0HJCWi"
+    },
+    {
+      "name": "Siddhant Jain",
+      "path": "assets/achievers/siddhant-jain.jpg",
+      "driveId": "17M5AbHMIPQUot3S1ueJY0IkylhX54qCI"
+    },
+    {
+      "name": "Vansh Upadhyay",
+      "path": "assets/achievers/vansh-upadhyay.jpg",
+      "driveId": "1v75ZhOXPGsaPDNMKBh_9NG4TX-8wsKQt"
+    },
+    {
+      "name": "Piyush Verma",
+      "path": "assets/achievers/piyush-verma.jpg",
+      "driveId": "1S4lvTEFDa15ryCDfbwLwffDZzMWZI1h3"
+    },
+    {
+      "name": "Dr Gajare Ganesh Dattatray",
+      "path": "assets/achievers/dr-gajare-ganesh-dattatray.jpg",
+      "driveId": "1hkKGD83WQkM0fmtSe7YL--YlUuJKFsJU"
+    },
+    {
+      "name": "Dhruvesh",
+      "path": "assets/achievers/dhruvesh.jpg",
+      "driveId": "1UosQsP57IPUX4ZUgI4HI8ca5kvPQ52XD"
+    },
+    {
+      "name": "Snigdha Tyagi",
+      "path": "assets/achievers/snigdha-tyagi.jpg",
+      "driveId": "1dYAOj69sShIIRUcsCN1AyfGeEhgp2fxD"
+    },
+    {
+      "name": "Anjushi Agarwal",
+      "path": "assets/achievers/anjushi-agarwal.jpg",
+      "driveId": "1YaXaRLf-N2JjSwgc5AMMcjDS0Jbo0_M3"
+    },
+    {
+      "name": "Mohammed Taib",
+      "path": "assets/achievers/mohammed-taib.jpg",
+      "driveId": "1ZK2zpTb54LD6JfVf9ATwG2sKaEUnWnrt"
+    },
+    {
+      "name": "Apurva Abhishek",
+      "path": "assets/achievers/apurva-abhishek.jpg",
+      "driveId": "1fGtF2bjTCHJC3mljNP9hNRhI2PsoUzMG"
+    },
+    {
+      "name": "Prajjwal Jha",
+      "path": "assets/achievers/prajjwal-jha.jpg",
+      "driveId": "1-Q8bZy86tEXcL5S5XW4tvKYXvl5eXnwr"
+    },
+    {
+      "name": "M Sree Sivaranjini",
+      "path": "assets/achievers/m-sree-sivaranjini.jpg",
+      "driveId": "1Y9s6WlJTqWUlz8-dRRQhbIiOCRDwlBxF"
+    },
+    {
+      "name": "Shiwangee Chakraborty",
+      "path": "assets/achievers/shiwangee-chakraborty.jpg",
+      "driveId": "17-AM0340EXeoqZqaIRr1ekYD6UWCAS6N"
+    },
+    {
+      "name": "Navya Jain",
+      "path": "assets/achievers/navya-jain.jpg",
+      "driveId": "1j_h-xpUxdRZhB8uSHIxZjKZexE6A1z9R"
+    },
+    {
+      "name": "Shambhavi Srivastava",
+      "path": "assets/achievers/shambhavi-srivastava.jpg",
+      "driveId": "1gXVXILdtcNikjGqL2LlfG8eSieiwBgIW"
+    },
+    {
+      "name": "Pavan kumar B",
+      "path": "assets/achievers/pavan-kumar-b.jpg",
+      "driveId": "178shgnAYm9bbUWy-sV46kKk0QG_iHIRP"
+    },
+    {
+      "name": "Sayan Kumar Saha",
+      "path": "assets/achievers/sayan-kumar-saha.jpg",
+      "driveId": "16fJZ3Qft4BNSb1K1oob6k8eQuIn_L32f"
+    },
+    {
+      "name": "Sandeep Singh",
+      "path": "assets/achievers/sandeep-singh.jpg",
+      "driveId": "1OQxCuyTG4_Ogc79X7BJtyLFQby4VHSjS"
+    },
+    {
+      "name": "Sakshi Khedekar",
+      "path": "assets/achievers/sakshi-khedekar.jpg",
+      "driveId": "1VQbtD8HAcB-AYdx--pt9TwfRKvWXHHlg"
+    },
+    {
+      "name": "Itisha Raghu",
+      "path": "assets/achievers/itisha-raghu.jpg",
+      "driveId": "1lOv37nZ2BMJ-8p6FOC2tqSyfJdOpKSF7"
+    },
+    {
+      "name": "Yash Mahamune",
+      "path": "assets/achievers/yash-mahamune.jpg",
+      "driveId": "1DNBrxS4wiLF7MtzzaPk0Oz8Tu14Efdoo"
+    },
+    {
+      "name": "Suhrit Biswas",
+      "path": "assets/achievers/suhrit-biswas.jpg",
+      "driveId": "11rVcz00Sa4tzTqoRH-PaIbN_I24_jtl1"
+    },
+    {
+      "name": "Bishal Karmakar",
+      "path": "assets/achievers/bishal-karmakar.jpg",
+      "driveId": "1CzeWxYuDCgnXpJORSC5CoMrFGBk-ADkj"
+    },
+    {
+      "name": "Aditya Agarwal",
+      "path": "assets/achievers/aditya-agarwal.jpg",
+      "driveId": "1D5vcDxkBOzr7xyYZN0Ns37haSL-Paqa6"
+    },
+    {
+      "name": "Pranab Baskota",
+      "path": "assets/achievers/pranab-baskota.jpg",
+      "driveId": "1j3lomfe7xiBc0YOj4t4n3tCPen3W60zy"
+    },
+    {
+      "name": "Ajay Kumar Bhaunrayat",
+      "path": "assets/achievers/ajay-kumar-bhaunrayat.jpg",
+      "driveId": "1R7QJCD59o0jFmhsOMO_eVjznIIDQBiU4"
+    },
+    {
+      "name": "Sambhav kaushik",
+      "path": "assets/achievers/sambhav-kaushik.jpg",
+      "driveId": "1cOMooDlPG_w0_TQpF1-PDm0kETJz9SqD"
+    },
+    {
+      "name": "Manthan Sharma",
+      "path": "assets/achievers/manthan-sharma.jpg",
+      "driveId": "1ZK6hSjPj8RNgoHMX1YUAG2mQReAgTxk-"
+    },
+    {
+      "name": "Sharvaree Jagtap",
+      "path": "assets/achievers/sharvaree-jagtap.jpg",
+      "driveId": "1t_0KXDRArN0u4Nj_t89rMQlDpEuLE-cG"
+    },
+    {
+      "name": "Sayandeep Patra",
+      "path": "assets/achievers/sayandeep-patra.jpg",
+      "driveId": "1fGygpYZBZ59QTeTQtoB9BDBTprhqqRBe"
+    },
+    {
+      "name": "Abhradip Nag",
+      "path": "assets/achievers/abhradip-nag.jpg",
+      "driveId": "15GMXQfRbcq6FbNIIOJwL3z9Ztvu9uykh"
+    },
+    {
+      "name": "Pratham Mathur",
+      "path": "assets/achievers/pratham-mathur.jpg",
+      "driveId": "1w8UrL8EWHS1uUMzljfA_fLw1xJq1YKkM"
+    },
+    {
+      "name": "Yogesh Mundhra",
+      "path": "assets/achievers/yogesh-mundhra.jpg",
+      "driveId": "18whFpTvBaNiXjVWCjT40Nv69q-rwfzGA"
+    },
+    {
+      "name": "Abdullah Ameen",
+      "path": "assets/achievers/abdullah-ameen.jpg",
+      "driveId": "1ZUt2uHD8Q6oJPTE8O1cATmf2vsp_uioH"
+    },
+    {
+      "name": "Astha Jaiswal",
+      "path": "assets/achievers/astha-jaiswal.png",
+      "driveId": "1_RdWvjVCXOaYyeYc3nZ21PS89gpvLbBv"
+    },
+    {
+      "name": "Vaibhav Panwar",
+      "path": "assets/achievers/vaibhav-panwar.jpg",
+      "driveId": "1Q8PwttcXDeKHxdpdZs9zMCVKO2d30YK9"
+    },
+    {
+      "name": "Palak Sutrakar",
+      "path": "assets/achievers/palak-sutrakar.jpg",
+      "driveId": "1X7JbXj_1i-ZHI64tl4okth573us3vbew"
+    },
+    {
+      "name": "Rahul Paramesh",
+      "path": "assets/achievers/rahul-paramesh.jpg",
+      "driveId": "1dmWTpMRp67I_rQMWbkIzU5wfYGWBIQy-"
+    },
+    {
+      "name": "Atharva Kulkarni",
+      "path": "assets/achievers/atharva-kulkarni.jpg",
+      "driveId": "1Zvo_xpq7z8nlxAbPCCa_8DEoZuqTBXbA"
+    },
+    {
+      "name": "Kashish Rana",
+      "path": "assets/achievers/kashish-rana.jpg",
+      "driveId": "1o0yRH26DahqJja2JGVgs7p4tXIPd6d7L"
+    },
+    {
+      "name": "Advaita Vedanta",
+      "path": "assets/achievers/advaita-vedanta.jpg",
+      "driveId": "1QUIYNE-ft38YI2avWxgm1Ou4M6dR5b0T"
+    },
+    {
+      "name": "Nakshatra Paul",
+      "path": "assets/achievers/nakshatra-paul.jpg",
+      "driveId": "1laQKe8sAjcHpo1P9vlFHzRnL_XxY9SPN"
+    },
+    {
+      "name": "Aryan Gupta",
+      "path": "assets/achievers/aryan-gupta.jpg",
+      "driveId": "13EET44qHVgl0bZxS4-TheKLArcgwxrMl"
+    },
+    {
+      "name": "Binayak Das",
+      "path": "assets/achievers/binayak-das.jpg",
+      "driveId": "1sGycNZ0V9cZw7cPKCQIHaay82aGMIOgl"
+    },
+    {
+      "name": "Harendra Kumar Sharma",
+      "path": "assets/achievers/harendra-kumar-sharma.jpg",
+      "driveId": "1P6LJRqZm51G4cSDqFM1slRkbisQpyQ41"
+    },
+    {
+      "name": "Aeman Ahmed",
+      "path": "assets/achievers/aeman-ahmed.jpg",
+      "driveId": "13H_3JPIO7Kv1n7HJL-iZH0BjcfAhkuzq"
+    },
+    {
+      "name": "Dhrubajyoti Rajak",
+      "path": "assets/achievers/dhrubajyoti-rajak.jpg",
+      "driveId": "16F5LXql0Sy2ddXq880l82A6OCI7d3nOx"
+    },
+    {
+      "name": "Kuldeep Singh Rajpurohit",
+      "path": "assets/achievers/kuldeep-singh-rajpurohit.jpg",
+      "driveId": "1vOfEgdOlyQXvPWgXW1zZ8xa16Qr3iTlo"
+    },
+    {
+      "name": "Rishabh Pachoriya",
+      "path": "assets/achievers/rishabh-pachoriya.jpg",
+      "driveId": "1QZepUjNCPfBRsLa0gqHQS5tIFN8GR970"
+    },
+    {
+      "name": "Melvin Ignatius Toppo",
+      "path": "assets/achievers/melvin-ignatius-toppo.jpg",
+      "driveId": "1tYhyFYeBX_X7Lu1OdtriUaeV3W57afMX"
+    },
+    {
+      "name": "Aagam Shah",
+      "path": "assets/achievers/aagam-shah.jpg",
+      "driveId": "1MBf9xXcyTz8uN92mEaZSAYqfivokKTpr"
+    },
+    {
+      "name": "Sanjana Tembhurkar",
+      "path": "assets/achievers/sanjana-tembhurkar.png",
+      "driveId": "14u-313piba8aEBA5-BiZ0rR35RL5xedu"
+    },
+    {
+      "name": "Manas Bohat",
+      "path": "assets/achievers/manas-bohat.jpg",
+      "driveId": "12ILho_1PZesePUDYO5KoDymJ6P458yoD"
+    },
+    {
+      "name": "Nikhil Kumar",
+      "path": "assets/achievers/nikhil-kumar.jpg",
+      "driveId": "1jZqOHWuUYX2HltJXVG08Aq783qmc6IWg"
+    },
+    {
+      "name": "Patel Yesha Mitesh",
+      "path": "assets/achievers/patel-yesha-mitesh.jpg",
+      "driveId": "1soP42Tr928k__Pmv1ADxAIbOakG0iDUL"
+    },
+    {
+      "name": "Keshav Khandelwal",
+      "path": "assets/achievers/keshav-khandelwal.jpg",
+      "driveId": "1wAbYG8pngcGt6kqWAhHjd0fiWU6hfbGQ"
+    },
+    {
+      "name": "Arin Sharma",
+      "path": "assets/achievers/arin-sharma.jpg",
+      "driveId": "1k0xCxVa_QqdUOJdjbWb4nMZc6I4vx0w6"
+    },
+    {
+      "name": "Tanisha Batra",
+      "path": "assets/achievers/tanisha-batra.png",
+      "driveId": "1RSsq3lJW_QqzG-CJu0J7oJDMHvAXiXHX"
+    },
+    {
+      "name": "Utsav Vasoya",
+      "path": "assets/achievers/utsav-vasoya.jpg",
+      "driveId": "1eZW-EV-24uAl4KOU1eV9K7uloL6aOjnF"
+    },
+    {
+      "name": "Neal Shah",
+      "path": "assets/achievers/neal-shah.jpg",
+      "driveId": "1AkNdFgDxv6N6SHTY4vp-mbH3HD3HaWPx"
+    },
+    {
+      "name": "Poorvaj K C",
+      "path": "assets/achievers/poorvaj-k-c.jpg",
+      "driveId": "1sMgilvmAUZd7L6FlhsqVlIIF66vP4w93"
+    },
+    {
+      "name": "Vedant Jhanji",
+      "path": "assets/achievers/vedant-jhanji.png",
+      "driveId": "1Xcg6ty3U5TvdAXXWN4MssIfVFe-LuOzP"
+    },
+    {
+      "name": "Vishwa Patel",
+      "path": "assets/achievers/vishwa-patel.png",
+      "driveId": "1W9NOI2Wfz9Er2H-F65u5Rup45Jbe3tuf"
+    },
+    {
+      "name": "Vishruti shah",
+      "path": "assets/achievers/vishruti-shah.jpg",
+      "driveId": "1IbTJPQlIU-By9eNtmHRNjYpOz9jvYwgF"
+    },
+    {
+      "name": "Lakshay Gupta",
+      "path": "assets/achievers/lakshay-gupta.jpg",
+      "driveId": "1cZngUE4drkN6G14-411GFC5pLLJV2ihz"
+    },
+    {
+      "name": "Bharat",
+      "path": "assets/achievers/bharat.jpg",
+      "driveId": "1gn1Y4PbxqvA8b1zliX2CMF1YdEeFLgJ0"
+    },
+    {
+      "name": "SANJAYKUMAR PARMAR",
+      "path": "assets/achievers/sanjaykumar-parmar.jpg",
+      "driveId": "10Sga4kWa5JDJb_vQ7sDjNIh30LZm8krW",
+      "portraitExtracted": true
+    },
+    {
+      "name": "Robin",
+      "path": "assets/achievers/robin.jpg",
+      "driveId": "1A1m7G8hCJq-Rap-SwPO1N0ix2ScGBAYI",
+      "portraitExtracted": true
+    },
+    {
+      "name": "bhumika-raghuwanshi",
+      "path": "assets/testimonials/bhumika-raghuwanshi.jpg",
+      "driveId": "1EqDjBO8S2Mf8mmelMmH0oBWLnE9sb_lT"
+    },
+    {
+      "name": "ayush-anand",
+      "path": "assets/testimonials/ayush-anand.jpg",
+      "driveId": "13WjFQWYwQEWKvzSEmbcs89VT82z2GTFj"
+    },
+    {
+      "name": "trideep-gorai",
+      "path": "assets/testimonials/trideep-gorai.jpg",
+      "driveId": "1RTh9iKZ4SjZL_03JJyqTO9hEdBFyXAz7"
+    },
+    {
+      "name": "gyara-yagnavalkya",
+      "path": "assets/testimonials/gyara-yagnavalkya.jpg",
+      "driveId": "1Zn0Q3LQJf_R31g1yAybfT_EtvWyhM_U7"
+    },
+    {
+      "name": "anubrata-saha",
+      "path": "assets/testimonials/anubrata-saha.jpg",
+      "driveId": "1FePfAnImLhZmH7bnTY5G09EACniZ3Mdl"
+    },
+    {
+      "name": "abhyuday-singh",
+      "path": "assets/testimonials/abhyuday-singh.jpg",
+      "driveId": "1qcipFihWqT8Be-MTOXI3-5veewO9vr7Q"
+    },
+    {
+      "name": "CAT 2026 achiever creative",
+      "path": "assets/results/cat-2026-achievers.png",
+      "driveId": "1Ex2eZaSWWWCfC-g0nA0fQqHXUd7Tl4bo"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "#REF!",
+      "reason": "Byte-identical duplicate of Aayushi Muley photo."
+    },
+    {
+      "name": "C.Haridas PDF",
+      "reason": "Source PDF is identical to Robin scorecard; name/photo mismatch."
+    }
+  ],
+  "privateFieldsPublished": false,
+  "normalizedPortraits": {
+    "folder": "assets/portraits/",
+    "count": 82,
+    "size": [
+      600,
+      700
+    ],
+    "format": "WebP",
+    "sourceImagesPreserved": true
+  }
+}
