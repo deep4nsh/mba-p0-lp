@@ -1716,61 +1716,70 @@ dialog .dialog-close:hover,
     line-height: 1.5;
   }
 
-  /* Comparison tables & mobile picker */
-  .mobile-comparison {
+  /* Comparison table stays a simple sliding table on mobile */
+  .batch-comparison-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     border-radius: 0.75rem;
   }
 
-  .mobile-compare-pickers {
-    padding: 10px;
-    gap: 8px;
+  .mobile-comparison {
+    display: none !important;
   }
 
-  .mobile-compare-pickers label {
-    font-size: 0.625rem;
+  .batch-comparison-table table {
+    min-width: 660px;
   }
 
-  .mobile-compare-pickers select {
-    min-height: 38px;
-    height: 38px;
-    padding: 6px 32px 6px 8px;
-    font-size: 16px;
-    border-radius: 0.5rem;
-    background-position: right 10px center;
+  .batch-comparison-table thead th:first-child,
+  .batch-comparison-table tbody th:first-child,
+  .batch-comparison-table .comparison-action-row th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 138px;
+    min-width: 138px;
+    background: #ffffff;
+    box-shadow: 4px 0 10px rgba(17, 17, 17, 0.05);
   }
 
-  .mobile-compare-prices {
-    padding: 12px 8px;
+  .batch-comparison-table thead th:first-child {
+    z-index: 3;
+    background: #f4f6fa;
   }
 
-  .mobile-compare-prices strong {
-    font-size: 1.35rem;
-    margin: 3px 0 1px;
+  .comparison-name {
+    font-size: 0.75rem;
+    line-height: 1.3;
   }
 
-  .mobile-compare-feature {
+  .comparison-fee {
+    font-size: 1.125rem;
+    margin-top: 6px;
+  }
+
+  .comparison-fee-unit {
+    font-size: 0.5625rem;
+  }
+
+  .batch-comparison-table th,
+  .batch-comparison-table td {
     padding: 10px 10px;
+    font-size: 0.7rem;
+    line-height: 1.4;
   }
 
-  .mobile-compare-feature dt {
-    font-size: 0.72rem;
-    margin-bottom: 5px;
-  }
-
-  .mobile-compare-feature dd > span {
-    font-size: 0.72rem;
-    line-height: 1.45;
-  }
-
-  .mobile-compare-actions {
-    padding: 10px;
-    gap: 8px;
+  .batch-comparison-table thead th {
+    padding-block: 12px;
   }
 
   .comparison-details {
-    min-height: 36px;
-    padding: 6px 10px;
-    font-size: 0.72rem;
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 0.6875rem;
+    white-space: nowrap;
   }
 
   th,
