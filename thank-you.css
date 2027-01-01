@@ -188,16 +188,63 @@ a:focus-visible {
 }
 
 @media (max-width: 520px) {
-  .actions {
-    flex-direction: column;
+  header {
+    height: 56px;
+  }
+
+  header img {
+    width: 96px;
+    height: 40px;
+  }
+
+  main {
+    min-height: calc(100vh - 56px);
+    min-height: calc(100dvh - 56px);
   }
 
   .thank-you-card {
-    border-radius: 1.125rem;
+    padding: 22px 18px;
+    border-radius: 0.875rem;
+    border-width: 1.5px;
   }
 
   .success-icon {
-    margin-bottom: 20px;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 10px 0 12px;
+  }
+
+  .message {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0 12px;
+  }
+
+  .button {
+    min-height: 42px;
+    padding: 10px 16px;
+    font-size: 0.8125rem;
+  }
+
+  .compare-link {
+    font-size: 0.8125rem;
+    min-height: 36px;
+  }
+
+  .footer-note {
+    font-size: 0.6875rem;
+    margin-top: 16px;
   }
 }
 
