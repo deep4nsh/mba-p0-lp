@@ -1035,7 +1035,12 @@ footer > div a {
   box-shadow: 0 -8px 28px rgba(17, 17, 17, 0.08);
 }
 
+.sticky-info {
+  padding-left: 6px;
+}
+
 .sticky-dot {
+  flex: 0 0 8px;
   background: var(--pw-gold);
   box-shadow: 0 0 0 5px rgba(201, 162, 39, 0.2);
 }
